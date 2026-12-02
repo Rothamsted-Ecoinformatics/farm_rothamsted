@@ -182,7 +182,7 @@ class QuickDrilling extends QuickExperimentFormBase {
       ],
       '#multiple' => TRUE,
       '#extended' => TRUE,
-      '#required' => TRUE,
+      '#required' => FALSE,
     ];
 
     // Add the drilling tab and fields to the form.
