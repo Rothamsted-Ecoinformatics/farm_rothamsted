@@ -90,7 +90,7 @@ class QuickFertiliser extends QuickExperimentFormBase {
       'description' => new TranslatableMarkup('The total area to which the combined product(s) were applied, as recorded by the tractor or other equipment. If part of a hectare, please give the area to two decimal places.'),
       'measure' => ['#value' => 'area'],
       'units' => ['#value' => 'ha'],
-      'required' => TRUE,
+      'required' => FALSE,
     ]);
 
     // Field treated area.
@@ -111,7 +111,7 @@ class QuickFertiliser extends QuickExperimentFormBase {
       'description' => new TranslatableMarkup('The total amount of product required to cover the field area(s).'),
       'measure' => ['#value' => 'weight'],
       'units' => ['#options' => $total_applied_unit_options],
-      'required' => TRUE,
+      'required' => FALSE,
     ]);
 
     // Target application rate.
@@ -137,7 +137,7 @@ class QuickFertiliser extends QuickExperimentFormBase {
       '#title' => new TranslatableMarkup('COSSH Hazard Assessments'),
       '#description' => new TranslatableMarkup('The COSHH assessments which need to be considered.'),
       '#options' => farm_rothamsted_cossh_hazard_options(),
-      '#required' => TRUE,
+      '#required' => FALSE,
     ];
 
     // Add the health and safety tab and fields to the form.

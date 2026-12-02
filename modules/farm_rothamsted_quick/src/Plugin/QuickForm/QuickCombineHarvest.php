@@ -48,6 +48,11 @@ class QuickCombineHarvest extends QuickExperimentFormBase {
   /**
    * {@inheritdoc}
    */
+  protected $machineryEquipmentRequired = FALSE;
+
+  /**
+   * {@inheritdoc}
+   */
   public function buildForm(array $form, FormStateInterface $form_state, ?string $id = NULL) {
     $form = parent::buildForm($form, $form_state);
 

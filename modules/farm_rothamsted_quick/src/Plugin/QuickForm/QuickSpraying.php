@@ -45,6 +45,11 @@ class QuickSpraying extends QuickExperimentFormBase {
   /**
    * {@inheritdoc}
    */
+  protected $machineryEquipmentRequired = FALSE;
+
+  /**
+   * {@inheritdoc}
+   */
   protected bool $productsTab = TRUE;
 
   /**
@@ -175,7 +180,7 @@ class QuickSpraying extends QuickExperimentFormBase {
       'description' => new TranslatableMarkup('The total amount of water used.'),
       'measure' => ['#value' => 'volume'],
       'units' => ['#options' => $water_volume_units_options],
-      'required' => TRUE,
+      'required' => FALSE,
     ]);
 
     // Application rate.
@@ -215,7 +220,7 @@ class QuickSpraying extends QuickExperimentFormBase {
       '#title' => new TranslatableMarkup('COSSH Hazard Assessments'),
       '#description' => new TranslatableMarkup('The COSHH assessments which need to be considered.'),
       '#options' => farm_rothamsted_cossh_hazard_options(),
-      '#required' => TRUE,
+      '#required' => FALSE,
     ];
 
     // PPE.
@@ -224,7 +229,7 @@ class QuickSpraying extends QuickExperimentFormBase {
       '#title' => new TranslatableMarkup('PPE'),
       '#description' => new TranslatableMarkup('The protective clothing and equipment required for a specific job. Select all that apply to confirm they have been used.'),
       '#options' => farm_rothamsted_ppe_options(),
-      '#required' => TRUE,
+      '#required' => FALSE,
     ];
 
     // Knapsack Operator checklist - checkboxes - required.
