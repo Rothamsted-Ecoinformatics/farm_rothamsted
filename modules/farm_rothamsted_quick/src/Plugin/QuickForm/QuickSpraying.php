@@ -41,7 +41,7 @@ class QuickSpraying extends QuickExperimentFormBase {
    * {@inheritdoc}
    */
   protected $machineryEquipmentTypes = ['Pesticide Equipment'];
-  
+
   /**
    * {@inheritdoc}
    */

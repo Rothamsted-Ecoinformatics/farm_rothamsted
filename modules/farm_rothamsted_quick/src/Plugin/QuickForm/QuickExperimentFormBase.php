@@ -69,7 +69,7 @@ abstract class QuickExperimentFormBase extends QuickFormBase {
    * @var string[]
    */
   protected $machineryEquipmentTypes = [];
-  
+
   /**
    * Boolean indicating whether machinery equipment is a required field.
    *
