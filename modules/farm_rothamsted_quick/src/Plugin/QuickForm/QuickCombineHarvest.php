@@ -44,6 +44,11 @@ class QuickCombineHarvest extends QuickExperimentFormBase {
    * {@inheritdoc}
    */
   protected $machineryEquipmentTypes = ['Harvest Equipment'];
+  
+  /**
+   * {@inheritdoc}
+   */
+  protected $machineryEquipmentRequired = FALSE;
 
   /**
    * {@inheritdoc}

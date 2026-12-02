@@ -69,6 +69,13 @@ abstract class QuickExperimentFormBase extends QuickFormBase {
    * @var string[]
    */
   protected $machineryEquipmentTypes = [];
+  
+  /**
+   * Boolean indicating whether machinery equipment is a required field.
+   *
+   * @var bool
+   */
+  protected $machineryEquipmentRequired = TRUE;
 
   /**
    * Boolean indication if the quick form should have a products applied tab.
@@ -406,7 +413,7 @@ abstract class QuickExperimentFormBase extends QuickFormBase {
         '#title' => $machinery_options_string,
         '#description' => new TranslatableMarkup('Select all the equipment used for this operation. You can expand the list by assigning Equipment Assets as "@equipment_type_names".', ['@equipment_type_names' => $machinery_options_string]),
         '#placeholder' => new TranslatableMarkup('Start typing to search available options...'),
-        '#required' => TRUE,
+        '#required' => $machineryEquipmentRequired,
         '#multiple' => TRUE,
         '#options' => $equipment_options,
         '#default_value' => $this->defaultValues['machinery'] ?? [],
