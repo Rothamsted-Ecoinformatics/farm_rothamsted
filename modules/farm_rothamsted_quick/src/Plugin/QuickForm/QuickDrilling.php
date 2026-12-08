@@ -184,6 +184,13 @@ class QuickDrilling extends QuickExperimentFormBase {
       '#extended' => TRUE,
       '#required' => FALSE,
     ];
+    
+    // Seed certification number
+    $drilling['seed_cert_no'] = [
+      '#type' => 'textfield',
+      '#title' => new TranslatableMarkup('Seed Certification Number'),
+      '#description' => new TranslatableMarkup('The seed certification number of the product drilled, as found on the label.'),
+    ];
 
     // Add the drilling tab and fields to the form.
     $form['drilling'] = $drilling;
@@ -349,6 +356,10 @@ class QuickDrilling extends QuickExperimentFormBase {
         [
           'key' => 'seed_lineage',
           'label' => new TranslatableMarkup('Seed lineage'),
+        ],
+        [
+          'key' => 'seed_cert_no',
+          'label' => new TranslatableMarkup('Seed Certification Number'),
         ],
       ]
     );
