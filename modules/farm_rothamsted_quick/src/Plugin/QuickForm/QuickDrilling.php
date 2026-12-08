@@ -184,8 +184,8 @@ class QuickDrilling extends QuickExperimentFormBase {
       '#extended' => TRUE,
       '#required' => FALSE,
     ];
-    
-    // Seed certification number
+
+    // Seed certification number.
     $drilling['seed_cert_no'] = [
       '#type' => 'textfield',
       '#title' => new TranslatableMarkup('Seed Certification Number'),
