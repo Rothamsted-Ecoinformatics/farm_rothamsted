@@ -1,3 +1,4 @@
+uuid: de1d9647-279a-413d-9ded-c6aea7a92ed0
 langcode: en
 status: true
 dependencies:
@@ -10,11 +11,12 @@ dependencies:
     - plan
     - state_machine
     - taxonomy
-    - text
     - user
   enforced:
     module:
       - farm_rothamsted_experiment_research
+_core:
+  default_config_hash: cC6xJpkcNgdMhzt_ImEzGSxkaP8mvDBcrsXFyKbYWdI
 id: rothamsted_experiment_plan
 label: 'Rothamsted Study Plan'
 module: views
@@ -31,71 +33,6 @@ display:
     display_options:
       title: 'Study Plans'
       fields:
-        abbreviation_value:
-          id: abbreviation_value
-          table: plan__abbreviation
-          field: abbreviation_value
-          relationship: none
-          group_type: group
-          admin_label: ''
-          entity_type: plan
-          entity_field: abbreviation
-          plugin_id: field
-          label: ''
-          exclude: true
-          alter:
-            alter_text: false
-            text: ''
-            make_link: false
-            path: ''
-            absolute: false
-            external: false
-            replace_spaces: false
-            path_case: none
-            trim_whitespace: false
-            alt: ''
-            rel: ''
-            link_class: ''
-            prefix: ''
-            suffix: ''
-            target: ''
-            nl2br: false
-            max_length: 0
-            word_boundary: true
-            ellipsis: true
-            more_link: false
-            more_link_text: ''
-            more_link_path: ''
-            strip_tags: false
-            trim: false
-            preserve_tags: ''
-            html: false
-          element_type: ''
-          element_class: ''
-          element_label_type: ''
-          element_label_class: ''
-          element_label_colon: false
-          element_wrapper_type: ''
-          element_wrapper_class: ''
-          element_default_classes: true
-          empty: ''
-          hide_empty: false
-          empty_zero: false
-          hide_alter_empty: true
-          click_sort_column: value
-          type: string
-          settings:
-            link_to_entity: false
-          group_column: value
-          group_columns: {  }
-          group_rows: true
-          delta_limit: 0
-          delta_offset: 0
-          delta_reversed: false
-          delta_first_last: false
-          multi_type: separator
-          separator: ', '
-          field_api_classes: false
         plan_bulk_form:
           id: plan_bulk_form
           table: plan
@@ -221,85 +158,21 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
-        status_notes_value:
-          id: status_notes_value
-          table: plan__status_notes
-          field: status_notes_value
+        study_period_id_value:
+          id: study_period_id_value
+          table: plan__study_period_id
+          field: study_period_id_value
           relationship: none
           group_type: group
           admin_label: ''
           entity_type: plan
-          entity_field: status_notes
+          entity_field: study_period_id
           plugin_id: field
-          label: 'Status notes'
+          label: 'Study Period ID'
           exclude: false
           alter:
             alter_text: false
             text: ''
-            make_link: false
-            path: ''
-            absolute: false
-            external: false
-            replace_spaces: false
-            path_case: none
-            trim_whitespace: false
-            alt: ''
-            rel: ''
-            link_class: ''
-            prefix: ''
-            suffix: ''
-            target: ''
-            nl2br: false
-            max_length: 0
-            word_boundary: true
-            ellipsis: true
-            more_link: false
-            more_link_text: ''
-            more_link_path: ''
-            strip_tags: false
-            trim: false
-            preserve_tags: ''
-            html: false
-          element_type: ''
-          element_class: ''
-          element_label_type: ''
-          element_label_class: ''
-          element_label_colon: true
-          element_wrapper_type: ''
-          element_wrapper_class: ''
-          element_default_classes: true
-          empty: ''
-          hide_empty: false
-          empty_zero: false
-          hide_alter_empty: true
-          click_sort_column: value
-          type: text_default
-          settings: {  }
-          group_column: value
-          group_columns: {  }
-          group_rows: true
-          delta_limit: 0
-          delta_offset: 0
-          delta_reversed: false
-          delta_first_last: false
-          multi_type: separator
-          separator: ', '
-          field_api_classes: false
-        name:
-          id: name
-          table: plan_field_data
-          field: name
-          relationship: none
-          group_type: group
-          admin_label: ''
-          entity_type: null
-          entity_field: name
-          plugin_id: field
-          label: 'Study name'
-          exclude: false
-          alter:
-            alter_text: true
-            text: "{% if abbreviation_value %}\r\n    {{ name }} ({{ abbreviation_value }})\r\n{% else %}\r\n    {{ name }}\r\n{% endif %}"
             make_link: false
             path: ''
             absolute: false
@@ -339,7 +212,7 @@ display:
           click_sort_column: value
           type: string
           settings:
-            link_to_entity: true
+            link_to_entity: false
           group_column: value
           group_columns: {  }
           group_rows: true
@@ -350,21 +223,21 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
-        name_1:
-          id: name_1
-          table: rothamsted_experiment_data
+        name:
+          id: name
+          table: plan_field_data
           field: name
-          relationship: experiment
+          relationship: none
           group_type: group
           admin_label: ''
-          entity_type: rothamsted_experiment
+          entity_type: null
           entity_field: name
           plugin_id: field
-          label: Experiment
+          label: 'Study name'
           exclude: false
           alter:
-            alter_text: false
-            text: ''
+            alter_text: true
+            text: "{% if abbreviation_value %}\r\n    {{ name }} ({{ abbreviation_value }})\r\n{% else %}\r\n    {{ name }}\r\n{% endif %}"
             make_link: false
             path: ''
             absolute: false
@@ -478,136 +351,6 @@ display:
           delta_reversed: false
           delta_first_last: false
           multi_type: ul
-          separator: ', '
-          field_api_classes: false
-        study_period_id_value:
-          id: study_period_id_value
-          table: plan__study_period_id
-          field: study_period_id_value
-          relationship: none
-          group_type: group
-          admin_label: ''
-          entity_type: plan
-          entity_field: study_period_id
-          plugin_id: field
-          label: 'Study Period ID'
-          exclude: false
-          alter:
-            alter_text: false
-            text: ''
-            make_link: false
-            path: ''
-            absolute: false
-            external: false
-            replace_spaces: false
-            path_case: none
-            trim_whitespace: false
-            alt: ''
-            rel: ''
-            link_class: ''
-            prefix: ''
-            suffix: ''
-            target: ''
-            nl2br: false
-            max_length: 0
-            word_boundary: true
-            ellipsis: true
-            more_link: false
-            more_link_text: ''
-            more_link_path: ''
-            strip_tags: false
-            trim: false
-            preserve_tags: ''
-            html: false
-          element_type: ''
-          element_class: ''
-          element_label_type: ''
-          element_label_class: ''
-          element_label_colon: true
-          element_wrapper_type: ''
-          element_wrapper_class: ''
-          element_default_classes: true
-          empty: ''
-          hide_empty: false
-          empty_zero: false
-          hide_alter_empty: true
-          click_sort_column: value
-          type: string
-          settings:
-            link_to_entity: false
-          group_column: value
-          group_columns: {  }
-          group_rows: true
-          delta_limit: 0
-          delta_offset: 0
-          delta_reversed: false
-          delta_first_last: false
-          multi_type: separator
-          separator: ', '
-          field_api_classes: false
-        experiment_design_target_id:
-          id: experiment_design_target_id
-          table: plan__experiment_design
-          field: experiment_design_target_id
-          relationship: none
-          group_type: group
-          admin_label: ''
-          entity_type: plan
-          entity_field: experiment_design
-          plugin_id: field
-          label: 'Experiment Design'
-          exclude: false
-          alter:
-            alter_text: false
-            text: ''
-            make_link: false
-            path: ''
-            absolute: false
-            external: false
-            replace_spaces: false
-            path_case: none
-            trim_whitespace: false
-            alt: ''
-            rel: ''
-            link_class: ''
-            prefix: ''
-            suffix: ''
-            target: ''
-            nl2br: false
-            max_length: 0
-            word_boundary: true
-            ellipsis: true
-            more_link: false
-            more_link_text: ''
-            more_link_path: ''
-            strip_tags: false
-            trim: false
-            preserve_tags: ''
-            html: false
-          element_type: ''
-          element_class: ''
-          element_label_type: ''
-          element_label_class: ''
-          element_label_colon: true
-          element_wrapper_type: ''
-          element_wrapper_class: ''
-          element_default_classes: true
-          empty: ''
-          hide_empty: false
-          empty_zero: false
-          hide_alter_empty: true
-          click_sort_column: target_id
-          type: entity_reference_label
-          settings:
-            link: true
-          group_column: target_id
-          group_columns: {  }
-          group_rows: true
-          delta_limit: 0
-          delta_offset: 0
-          delta_reversed: false
-          delta_first_last: false
-          multi_type: separator
           separator: ', '
           field_api_classes: false
         drilling_year_value:
@@ -871,6 +614,71 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: true
+        researcher_target_id:
+          id: researcher_target_id
+          table: rothamsted_experiment__researcher
+          field: researcher_target_id
+          relationship: experiment
+          group_type: group
+          admin_label: ''
+          entity_type: rothamsted_experiment
+          entity_field: researcher
+          plugin_id: field
+          label: Researchers
+          exclude: false
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          click_sort_column: target_id
+          type: entity_reference_label
+          settings:
+            link: true
+          group_column: target_id
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
       pager:
         type: full
         options:
@@ -1536,6 +1344,56 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
+        researcher_target_id:
+          id: researcher_target_id
+          table: rothamsted_experiment__researcher
+          field: researcher_target_id
+          relationship: experiment
+          group_type: group
+          admin_label: ''
+          entity_type: rothamsted_experiment
+          entity_field: researcher
+          plugin_id: entity_reference
+          operator: or
+          value: null
+          group: 1
+          exposed: true
+          expose:
+            operator_id: researcher_target_id_op
+            label: Researchers
+            description: ''
+            use_operator: false
+            operator: researcher_target_id_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: researcher_target_id
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            reduce: false
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+          reduce_duplicates: false
+          sub_handler: 'default:rothamsted_researcher'
+          widget: autocomplete
+          sub_handler_settings:
+            target_bundles: null
+            sort:
+              field: name
+              direction: ASC
+            auto_create: false
       filter_groups:
         operator: AND
         groups:
@@ -1547,28 +1405,18 @@ display:
           row_class: ''
           default_row_class: true
           columns:
-            abbreviation_value: abbreviation_value
             plan_bulk_form: plan_bulk_form
             status: status
-            status_notes_value: status_notes_value
-            name: name
-            name_1: name_1
-            location_target_id: location_target_id
             study_period_id_value: study_period_id_value
-            experiment_design_target_id: experiment_design_target_id
+            name: name
+            location_target_id: location_target_id
             drilling_year_value: drilling_year_value
             harvest_year_value: harvest_year_value
             plant_type_target_id: plant_type_target_id
             flag_value: flag_value
+            researcher_target_id: researcher_target_id
           default: name
           info:
-            abbreviation_value:
-              sortable: false
-              default_sort_order: asc
-              align: ''
-              separator: ''
-              empty_column: false
-              responsive: ''
             plan_bulk_form:
               align: ''
               separator: ''
@@ -1581,8 +1429,8 @@ display:
               separator: ''
               empty_column: false
               responsive: ''
-            status_notes_value:
-              sortable: false
+            study_period_id_value:
+              sortable: true
               default_sort_order: asc
               align: ''
               separator: ''
@@ -1595,28 +1443,7 @@ display:
               separator: ''
               empty_column: false
               responsive: ''
-            name_1:
-              sortable: false
-              default_sort_order: asc
-              align: ''
-              separator: ''
-              empty_column: false
-              responsive: ''
             location_target_id:
-              align: ''
-              separator: ''
-              empty_column: false
-              responsive: ''
-            study_period_id_value:
-              sortable: true
-              default_sort_order: asc
-              align: ''
-              separator: ''
-              empty_column: false
-              responsive: ''
-            experiment_design_target_id:
-              sortable: false
-              default_sort_order: asc
               align: ''
               separator: ''
               empty_column: false
@@ -1641,6 +1468,11 @@ display:
               empty_column: false
               responsive: ''
             flag_value:
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            researcher_target_id:
               align: ''
               separator: ''
               empty_column: false
@@ -2464,3 +2296,4 @@ display:
         - url.query_args
         - user.permissions
       tags: {  }
+
