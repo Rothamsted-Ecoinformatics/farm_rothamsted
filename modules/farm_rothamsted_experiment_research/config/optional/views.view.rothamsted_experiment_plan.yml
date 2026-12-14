@@ -1328,6 +1328,56 @@ display:
               field: name
               direction: ASC
             auto_create: false
+        statistician_target_id:
+          id: statistician_target_id
+          table: rothamsted_design__statistician
+          field: statistician_target_id
+          relationship: experiment_design_target_id
+          group_type: group
+          admin_label: ''
+          entity_type: rothamsted_design
+          entity_field: statistician
+          plugin_id: entity_reference
+          operator: or
+          value: null
+          group: 1
+          exposed: true
+          expose:
+            operator_id: statistician_target_id_op
+            label: Statisticians
+            description: ''
+            use_operator: false
+            operator: statistician_target_id_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: statistician_target_id
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            reduce: false
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+          reduce_duplicates: false
+          sub_handler: 'default:rothamsted_researcher'
+          widget: autocomplete
+          sub_handler_settings:
+            target_bundles: null
+            sort:
+              field: _none
+              direction: ASC
+            auto_create: false
       filter_groups:
         operator: AND
         groups:
