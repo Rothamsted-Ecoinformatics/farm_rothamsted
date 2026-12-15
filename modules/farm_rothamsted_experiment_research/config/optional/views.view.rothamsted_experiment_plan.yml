@@ -168,7 +168,7 @@ display:
           entity_type: plan
           entity_field: study_period_id
           plugin_id: field
-          label: 'Study Period ID'
+          label: 'Experiment Code'
           exclude: false
           alter:
             alter_text: false
@@ -213,6 +213,7 @@ display:
           type: string
           settings:
             link_to_entity: false
+            link_rel: canonical
           group_column: value
           group_columns: {  }
           group_rows: true
@@ -749,35 +750,35 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
-        experiment:
-          id: experiment
-          table: rothamsted_design_data
-          field: experiment
-          relationship: experiment_design_target_id
+        study_period_id_value:
+          id: study_period_id_value
+          table: plan__study_period_id
+          field: study_period_id_value
+          relationship: none
           group_type: group
           admin_label: ''
-          entity_type: rothamsted_design
-          entity_field: experiment
-          plugin_id: entity_reference
-          operator: or
-          value: {  }
+          entity_type: plan
+          entity_field: study_period_id
+          plugin_id: string
+          operator: contains
+          value: ''
           group: 1
           exposed: true
           expose:
-            operator_id: experiment_op
-            label: 'Related Experiment'
+            operator_id: study_period_id_value_op
+            label: 'Experiment Code'
             description: ''
             use_operator: false
-            operator: experiment_op
+            operator: study_period_id_value_op
             operator_limit_selection: false
             operator_list: {  }
-            identifier: experiment
+            identifier: study_period_id_value
             required: false
             remember: false
-            multiple: true
+            multiple: false
             remember_roles:
               authenticated: authenticated
-            reduce: false
+            placeholder: ''
           is_grouped: false
           group_info:
             label: ''
@@ -790,44 +791,35 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
-          reduce_duplicates: false
-          sub_handler: 'default:rothamsted_experiment'
-          widget: autocomplete
-          sub_handler_settings:
-            target_bundles: null
-            sort:
-              field: _none
-              direction: ASC
-            auto_create: false
-        category:
-          id: category
-          table: rothamsted_experiment_data
-          field: category
-          relationship: experiment
+        name:
+          id: name
+          table: plan_field_data
+          field: name
+          relationship: none
           group_type: group
           admin_label: ''
-          entity_type: rothamsted_experiment
-          entity_field: category
-          plugin_id: list_field
-          operator: or
-          value: {  }
+          entity_type: plan
+          entity_field: name
+          plugin_id: string
+          operator: contains
+          value: ''
           group: 1
           exposed: true
           expose:
-            operator_id: category_op
-            label: 'Experiment category'
+            operator_id: name_op
+            label: 'Study name'
             description: ''
             use_operator: false
-            operator: category_op
+            operator: name_op
             operator_limit_selection: false
             operator_list: {  }
-            identifier: category
+            identifier: name
             required: false
             remember: false
             multiple: false
             remember_roles:
               authenticated: authenticated
-            reduce: false
+            placeholder: ''
           is_grouped: false
           group_info:
             label: ''
@@ -840,7 +832,6 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
-          reduce_duplicates: false
         status:
           id: status
           table: plan_field_data
@@ -870,47 +861,6 @@ display:
             remember_roles:
               authenticated: authenticated
             reduce: false
-          is_grouped: false
-          group_info:
-            label: ''
-            description: ''
-            identifier: ''
-            optional: true
-            widget: select
-            multiple: false
-            remember: false
-            default_group: All
-            default_group_multiple: {  }
-            group_items: {  }
-        status_notes_value:
-          id: status_notes_value
-          table: plan__status_notes
-          field: status_notes_value
-          relationship: none
-          group_type: group
-          admin_label: ''
-          entity_type: plan
-          entity_field: status_notes
-          plugin_id: string
-          operator: contains
-          value: ''
-          group: 1
-          exposed: true
-          expose:
-            operator_id: status_notes_value_op
-            label: 'Status notes'
-            description: ''
-            use_operator: false
-            operator: status_notes_value_op
-            operator_limit_selection: false
-            operator_list: {  }
-            identifier: status_notes_value
-            required: false
-            remember: false
-            multiple: false
-            remember_roles:
-              authenticated: authenticated
-            placeholder: ''
           is_grouped: false
           group_info:
             label: ''
@@ -975,76 +925,34 @@ display:
               direction: ASC
             auto_create: false
             auto_create_bundle: ''
-        study_period_id_value:
-          id: study_period_id_value
-          table: plan__study_period_id
-          field: study_period_id_value
-          relationship: none
-          group_type: group
-          admin_label: ''
-          entity_type: plan
-          entity_field: study_period_id
-          plugin_id: string
-          operator: contains
-          value: ''
-          group: 1
-          exposed: true
-          expose:
-            operator_id: study_period_id_value_op
-            label: 'Study Period ID'
-            description: ''
-            use_operator: false
-            operator: study_period_id_value_op
-            operator_limit_selection: false
-            operator_list: {  }
-            identifier: study_period_id_value
-            required: false
-            remember: false
-            multiple: false
-            remember_roles:
-              authenticated: authenticated
-            placeholder: ''
-          is_grouped: false
-          group_info:
-            label: ''
-            description: ''
-            identifier: ''
-            optional: true
-            widget: select
-            multiple: false
-            remember: false
-            default_group: All
-            default_group_multiple: {  }
-            group_items: {  }
-        name:
-          id: name
+        archived:
+          id: archived
           table: plan_field_data
-          field: name
+          field: archived
           relationship: none
           group_type: group
           admin_label: ''
           entity_type: plan
-          entity_field: name
-          plugin_id: string
-          operator: contains
-          value: ''
+          entity_field: archived
+          plugin_id: boolean
+          operator: '='
+          value: '0'
           group: 1
           exposed: true
           expose:
-            operator_id: name_op
-            label: 'Study name'
+            operator_id: ''
+            label: Archived
             description: ''
             use_operator: false
-            operator: name_op
+            operator: archived_op
             operator_limit_selection: false
             operator_list: {  }
-            identifier: name
+            identifier: archived
             required: false
             remember: false
             multiple: false
             remember_roles:
               authenticated: authenticated
-            placeholder: ''
           is_grouped: false
           group_info:
             label: ''
@@ -1196,29 +1104,71 @@ display:
           hierarchy: true
           limit: true
           error_message: true
-        flag_value:
-          id: flag_value
-          table: plan__flag
-          field: flag_value
-          relationship: none
+        category:
+          id: category
+          table: rothamsted_experiment_data
+          field: category
+          relationship: experiment
           group_type: group
           admin_label: ''
-          entity_type: plan
-          entity_field: flag
+          entity_type: rothamsted_experiment
+          entity_field: category
           plugin_id: list_field
           operator: or
           value: {  }
           group: 1
           exposed: true
           expose:
-            operator_id: flag_value_op
-            label: Flags
+            operator_id: category_op
+            label: 'Experiment category'
             description: ''
             use_operator: false
-            operator: flag_value_op
+            operator: category_op
             operator_limit_selection: false
             operator_list: {  }
-            identifier: flag_value
+            identifier: category
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            reduce: false
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+          reduce_duplicates: false
+        experiment:
+          id: experiment
+          table: rothamsted_design_data
+          field: experiment
+          relationship: experiment_design_target_id
+          group_type: group
+          admin_label: ''
+          entity_type: rothamsted_design
+          entity_field: experiment
+          plugin_id: entity_reference
+          operator: or
+          value: {  }
+          group: 1
+          exposed: true
+          expose:
+            operator_id: experiment_op
+            label: 'Related Experiment'
+            description: ''
+            use_operator: false
+            operator: experiment_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: experiment
             required: false
             remember: false
             multiple: true
@@ -1238,46 +1188,14 @@ display:
             default_group_multiple: {  }
             group_items: {  }
           reduce_duplicates: false
-        archived:
-          id: archived
-          table: plan_field_data
-          field: archived
-          relationship: none
-          group_type: group
-          admin_label: ''
-          entity_type: plan
-          entity_field: archived
-          plugin_id: boolean
-          operator: '='
-          value: '0'
-          group: 1
-          exposed: true
-          expose:
-            operator_id: ''
-            label: Archived
-            description: ''
-            use_operator: false
-            operator: archived_op
-            operator_limit_selection: false
-            operator_list: {  }
-            identifier: archived
-            required: false
-            remember: false
-            multiple: false
-            remember_roles:
-              authenticated: authenticated
-          is_grouped: false
-          group_info:
-            label: ''
-            description: ''
-            identifier: ''
-            optional: true
-            widget: select
-            multiple: false
-            remember: false
-            default_group: All
-            default_group_multiple: {  }
-            group_items: {  }
+          sub_handler: 'default:rothamsted_experiment'
+          widget: autocomplete
+          sub_handler_settings:
+            target_bundles: null
+            sort:
+              field: _none
+              direction: ASC
+            auto_create: false
         researcher_target_id:
           id: researcher_target_id
           table: rothamsted_experiment__researcher
@@ -1378,6 +1296,48 @@ display:
               field: _none
               direction: ASC
             auto_create: false
+        flag_value:
+          id: flag_value
+          table: plan__flag
+          field: flag_value
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: plan
+          entity_field: flag
+          plugin_id: list_field
+          operator: or
+          value: {  }
+          group: 1
+          exposed: true
+          expose:
+            operator_id: flag_value_op
+            label: Flags
+            description: ''
+            use_operator: false
+            operator: flag_value_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: flag_value
+            required: false
+            remember: false
+            multiple: true
+            remember_roles:
+              authenticated: authenticated
+            reduce: false
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+          reduce_duplicates: false
       filter_groups:
         operator: AND
         groups:
