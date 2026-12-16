@@ -133,7 +133,7 @@ class DashboardHooks {
   }
 
   /**
-   *
+   * Private function to check if user is an operator/farm manager.
    */
   private function isOperator(): bool {
     $operator_roles = [
