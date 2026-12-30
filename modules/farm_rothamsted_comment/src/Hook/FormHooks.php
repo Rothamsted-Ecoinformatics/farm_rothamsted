@@ -97,7 +97,7 @@ class FormHooks {
       $log->setNewRevision(TRUE);
       $log->setRevisionUser($comment->getOwner());
       // phpcs:ignore
-      $log->setRevisionLogMessage(new TranslatableMarkup($message, ['@user' => $comment->getOwner()->getDisplayName()]));
+      $log->setRevisionLogMessage(new TranslatableMarkup($message, ['@user' => $comment->getOwner()->getDisplayName()])->render());
       $log->save();
     }
   }

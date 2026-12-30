@@ -128,6 +128,7 @@ class EntityStatusChangeActionForm extends ConfirmFormBase {
     // Get field options.
     $options = [];
     $entity_storage = $this->entityTypeManager->getStorage($this->entityType->id());
+    /** @var \Drupal\Core\Entity\FieldableEntityInterface $default_entity */
     $default_entity = $entity_storage->create();
     if ($field_definitions['status'] instanceof FieldStorageDefinitionInterface && $options_provider = $field_definitions['status']->getOptionsProvider($field_definitions['status']->getMainPropertyName(), $default_entity)) {
       $options = $options_provider->getPossibleOptions($this->user);

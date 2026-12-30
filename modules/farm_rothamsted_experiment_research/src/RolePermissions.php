@@ -82,6 +82,7 @@ class RolePermissions {
 
       // Replace operation permission template strings with each entity type.
       $operation_permissions = $operation_perm_mapping[$operation];
+      // @phpstan-ignore arrayValues.list
       $operation_perms = array_merge(...array_values(array_map(function (string $entity_type) use ($operation_permissions) {
         return array_map(function (string $permission) use ($entity_type) {
           return str_replace('{entity_type}', $entity_type, $permission);

@@ -80,7 +80,7 @@ class ColumnLevel extends InOperator {
 
     // Add a where expression for the column descriptor value.
     $value_placeholder = $this->placeholder() . '[]';
-    $this->query->addWhereExpression(NULL, "$this->tableAlias.column_descriptors_value IN($value_placeholder)", [$value_placeholder => $this->value]);
+    $this->query->addWhereExpression('', "$this->tableAlias.column_descriptors_value IN($value_placeholder)", [$value_placeholder => $this->value]);
   }
 
 }

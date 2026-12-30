@@ -678,6 +678,7 @@ class ExperimentVariableForm extends ExperimentFormBase {
     $plot_ids = $asset_storage->getQuery()
       ->accessCheck(TRUE)
       ->condition('type', 'plot')
+      // @phpstan-ignore argument.type
       ->condition('id', $plan_plot_query, 'IN')
       ->condition('plot_number', $current, '>')
       ->range(0, $limit)

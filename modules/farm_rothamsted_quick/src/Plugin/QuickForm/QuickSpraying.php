@@ -244,16 +244,16 @@ class QuickSpraying extends QuickExperimentFormBase {
 
     // Weather types.
     $weather_types = [
-      new TranslatableMarkup('Cloudy'),
-      new TranslatableMarkup('Partially cloudy'),
-      new TranslatableMarkup('Clear'),
-      new TranslatableMarkup('Dry'),
-      new TranslatableMarkup('Light rain'),
-      new TranslatableMarkup('Heavy rain'),
-      new TranslatableMarkup('Snow'),
-      new TranslatableMarkup('Ice'),
-      new TranslatableMarkup('Frost'),
-      new TranslatableMarkup('Thunderstorms'),
+      (string) new TranslatableMarkup('Cloudy'),
+      (string) new TranslatableMarkup('Partially cloudy'),
+      (string) new TranslatableMarkup('Clear'),
+      (string) new TranslatableMarkup('Dry'),
+      (string) new TranslatableMarkup('Light rain'),
+      (string) new TranslatableMarkup('Heavy rain'),
+      (string) new TranslatableMarkup('Snow'),
+      (string) new TranslatableMarkup('Ice'),
+      (string) new TranslatableMarkup('Frost'),
+      (string) new TranslatableMarkup('Thunderstorms'),
     ];
     $weather_types_options = array_combine($weather_types, $weather_types);
 
@@ -292,14 +292,14 @@ class QuickSpraying extends QuickExperimentFormBase {
 
     // Wind direction.
     $wind_directions = [
-      new TranslatableMarkup('North'),
-      new TranslatableMarkup('South'),
-      new TranslatableMarkup('East'),
-      new TranslatableMarkup('West'),
-      new TranslatableMarkup('North East'),
-      new TranslatableMarkup('North West'),
-      new TranslatableMarkup('South East'),
-      new TranslatableMarkup('South West'),
+      (string) new TranslatableMarkup('North'),
+      (string) new TranslatableMarkup('South'),
+      (string) new TranslatableMarkup('East'),
+      (string) new TranslatableMarkup('West'),
+      (string) new TranslatableMarkup('North East'),
+      (string) new TranslatableMarkup('North West'),
+      (string) new TranslatableMarkup('South East'),
+      (string) new TranslatableMarkup('South West'),
     ];
     $wind_direction_options = array_combine($wind_directions, $wind_directions);
     $weather['weather_info']['wind_direction'] = [

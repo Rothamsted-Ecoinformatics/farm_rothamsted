@@ -81,7 +81,6 @@ class EntityHooks {
     $params[$entity_type_id] = $entity;
 
     // Build email string.
-    $emails = array_unique(array_filter($emails));
     $email_string = implode(', ', $emails);
 
     // Send mail.

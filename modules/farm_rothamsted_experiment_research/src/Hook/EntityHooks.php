@@ -226,7 +226,7 @@ class EntityHooks {
    * Implements hook_entity_access().
    */
   #[Hook('entity_access')]
-  public function entityAccess(EntityInterface $entity, $operation, AccountInterface $account) {
+  public function entityAccess(ContentEntityInterface $entity, $operation, AccountInterface $account) {
     $research_entity_types = [
       'asset',
       'log',
@@ -253,7 +253,7 @@ class EntityHooks {
    * Implements hook_ENTITY_TYPE_access().
    */
   #[Hook('plan_access')]
-  public function planAccess(EntityInterface $entity, $operation, AccountInterface $account) {
+  public function planAccess(ContentEntityInterface $entity, $operation, AccountInterface $account) {
 
     // Only check experiment plans.
     if ($entity->bundle() != 'rothamsted_experiment') {
@@ -273,7 +273,7 @@ class EntityHooks {
    * Implements hook_entity_insert().
    */
   #[Hook('entity_insert')]
-  public function entityInsert(EntityInterface $entity): void {
+  public function entityInsert(ContentEntityInterface $entity): void {
 
     // Only send emails for these entity types.
     $core_entity_type_ids = [
@@ -322,10 +322,12 @@ class EntityHooks {
         return;
 
       case 'comment':
+        /** @var \Drupal\comment\CommentInterface $entity */
         $notification_handler->buildNewCommentAlert($entity);
         return;
 
       case 'log':
+        /** @var \Drupal\log\Entity\LogInterface $entity */
         $notification_handler->buildNewLogAlert($entity);
         return;
     }
@@ -375,6 +377,7 @@ class EntityHooks {
         return;
 
       case 'log':
+        /** @var \Drupal\log\Entity\LogInterface $entity */
         $notification_handler->buildUpdatedLogAlert($entity);
         return;
     }

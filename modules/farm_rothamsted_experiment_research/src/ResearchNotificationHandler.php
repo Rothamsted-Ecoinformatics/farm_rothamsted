@@ -86,31 +86,41 @@ class ResearchNotificationHandler implements ContainerInjectionInterface {
 
     // Send comment update to research contacts.
     $emails = [];
+    /** @var \Drupal\Core\Entity\FieldableEntityInterface $commented */
     $commented = $comment->getCommentedEntity();
     switch ($comment->bundle()) {
       case 'plan':
         if ($commented->bundle() != 'rothamsted_experiment') {
           return;
         }
-        $emails = $this->getDesignResearcherEmails($commented->get('experiment_design')->entity);
+        /** @var \Drupal\farm_rothamsted_experiment_research\Entity\RothamstedDesignInterface $design */
+        $design = $commented->get('experiment_design')->entity;
+        $emails = $this->getDesignResearcherEmails($design);
         break;
 
       case 'rothamsted_design':
+        /** @var \Drupal\farm_rothamsted_experiment_research\Entity\RothamstedDesignInterface $commented */
         $emails = $this->getDesignResearcherEmails($commented);
         break;
 
       case 'rothamsted_experiment':
+        /** @var \Drupal\farm_rothamsted_experiment_research\Entity\RothamstedExperimentInterface $commented */
         $emails = $this->getExperimentResearcherEmails($commented);
         break;
 
       case 'rothamsted_program':
-        $emails = $this->getResearcherEmails($commented->get('principal_investigator'), FALSE, 'program');
+        /** @var EntityReferenceFieldItemListInterface $researcher_fields */
+        $researcher_fields = $commented->get('principal_investigator');
+        $emails = $this->getResearcherEmails($researcher_fields, FALSE, 'program');
         break;
 
       case 'rothamsted_proposal':
         // Merge all the emails into an array, limiting to non-duplicate values.
+        // @phpstan-ignore argument.type
         $researchLeads = $this->getResearcherEmails($commented->get('contact'), FALSE, 'proposal');
+        // @phpstan-ignore argument.type
         $statisticians = $this->getResearcherEmails($commented->get('statistician'), FALSE, 'proposal');
+        // @phpstan-ignore argument.type
         $dataStewards = $this->getResearcherEmails($commented->get('data_steward'), FALSE, 'proposal');
         $emails = array_unique(array_merge($researchLeads, $statisticians, $dataStewards));
         break;
@@ -325,13 +335,19 @@ class ResearchNotificationHandler implements ContainerInjectionInterface {
   protected function buildNewRothamstedProposalAlert(RothamstedProposalInterface $proposal, bool $new_researcher = FALSE) {
 
     // Get the researchers from the research proposal entity.
+    // @phpstan-ignore argument.type
     $researchLeads = $this->getResearcherEmails($proposal->get('contact'), TRUE, 'proposal');
+    // @phpstan-ignore argument.type
     $statisticians = $this->getResearcherEmails($proposal->get('statistician'), TRUE, 'proposal');
+    // @phpstan-ignore argument.type
     $dataStewards = $this->getResearcherEmails($proposal->get('data_steward'), TRUE, 'proposal');
 
     if ($new_researcher && !$proposal->isNew()) {
+      // @phpstan-ignore argument.type
       $researchLeads = array_diff($researchLeads, $this->getResearcherEmails($proposal->getOriginal()->get('contact'), TRUE, 'proposal'));
+      // @phpstan-ignore argument.type
       $statisticians = array_diff($statisticians, $this->getResearcherEmails($proposal->getOriginal()->get('statistician'), TRUE, 'proposal'));
+      // @phpstan-ignore argument.type
       $dataStewards = array_diff($dataStewards, $this->getResearcherEmails($proposal->getOriginal()->get('data_steward'), TRUE, 'proposal'));
     }
 
@@ -392,8 +408,11 @@ class ResearchNotificationHandler implements ContainerInjectionInterface {
   protected function buildUpdatedRothamstedProposalAlert(RothamstedProposalInterface $proposal) {
 
     // Get the researchers from the research proposal entity.
+    // @phpstan-ignore argument.type
     $researchLeads = $this->getResearcherEmails($proposal->get('contact'), FALSE, 'proposal');
+    // @phpstan-ignore argument.type
     $statisticians = $this->getResearcherEmails($proposal->get('statistician'), FALSE, 'proposal');
+    // @phpstan-ignore argument.type
     $dataStewards = $this->getResearcherEmails($proposal->get('data_steward'), FALSE, 'proposal');
 
     // Merge all the emails into an array, limiting to non-duplicate values.
@@ -458,8 +477,10 @@ class ResearchNotificationHandler implements ContainerInjectionInterface {
   protected function buildNewRothamstedProgramAlert(RothamstedProgramInterface $program, bool $new_researcher = FALSE) {
 
     // Get principal investigator emails.
+    // @phpstan-ignore argument.type
     $emails = $this->getResearcherEmails($program->get('principal_investigator'), TRUE, 'program');
     if ($new_researcher && !$program->isNew()) {
+      // @phpstan-ignore argument.type
       $old_emails = $this->getResearcherEmails($program->getOriginal()->get('principal_investigator'), TRUE, 'program');
       $emails = array_diff($emails, $old_emails);
     }
@@ -487,6 +508,7 @@ class ResearchNotificationHandler implements ContainerInjectionInterface {
   protected function buildUpdatedRothamstedProgramAlert(RothamstedProgramInterface $program) {
 
     // Get principal investigator emails.
+    // @phpstan-ignore argument.type
     $emails = $this->getResearcherEmails($program->get('principal_investigator'), FALSE, 'program');
 
     // Build email content.
@@ -614,7 +636,9 @@ class ResearchNotificationHandler implements ContainerInjectionInterface {
    *   The plan entity.
    */
   protected function buildNewPlanAlert(PlanInterface $plan) {
-    $emails = $this->getDesignResearcherEmails($plan->get('experiment_design')->entity, FALSE, TRUE);
+    /** @var \Drupal\farm_rothamsted_experiment_research\Entity\RothamstedDesignInterface $design */
+    $design = $plan->get('experiment_design')->entity;
+    $emails = $this->getDesignResearcherEmails($design, FALSE, TRUE);
 
     // Build email content.
     $entity_type_id = $plan->getEntityTypeId();
@@ -639,7 +663,9 @@ class ResearchNotificationHandler implements ContainerInjectionInterface {
    *   The plan entity.
    */
   protected function buildUpdatedPlanAlert(PlanInterface $plan) {
-    $emails = $this->getDesignResearcherEmails($plan->get('experiment_design')->entity, FALSE, FALSE);
+    /** @var \Drupal\farm_rothamsted_experiment_research\Entity\RothamstedDesignInterface $design */
+    $design = $plan->get('experiment_design')->entity;
+    $emails = $this->getDesignResearcherEmails($design, FALSE, FALSE);
 
     // Build email content.
     $entity_type_id = $plan->getEntityTypeId();
@@ -674,9 +700,12 @@ class ResearchNotificationHandler implements ContainerInjectionInterface {
    */
   protected function getDesignResearcherEmails(RothamstedDesignInterface $design, bool $new_researcher = FALSE, bool $force = FALSE) {
     // Get the researcher and statistician from the research design entity.
+    // @phpstan-ignore argument.type
     $researchers = $this->getExperimentResearcherEmails($design->get('experiment')->entity, FALSE, $force);
+    // @phpstan-ignore argument.type
     $statisticians = $this->getResearcherEmails($design->get('statistician'), $force, 'experiment');
     if ($new_researcher && !$design->isNew()) {
+      // @phpstan-ignore argument.type
       $old_stats = $this->getResearcherEmails($design->getOriginal()->get('statistician'), $force, 'experiment');
       $statisticians = array_diff($statisticians, $old_stats);
     }
@@ -699,9 +728,11 @@ class ResearchNotificationHandler implements ContainerInjectionInterface {
    *   An array of researcher emails.
    */
   protected function getExperimentResearcherEmails(RothamstedExperimentInterface $experiment, bool $new_researcher = FALSE, bool $force = FALSE) {
+    // @phpstan-ignore argument.type
     $current_emails = $this->getResearcherEmails($experiment->get('researcher'), $force, 'experiment');
 
     if ($new_researcher && !$experiment->isNew()) {
+      // @phpstan-ignore argument.type
       $old_emails = $this->getResearcherEmails($experiment->getOriginal()->get('researcher'), $force, 'experiment');
       return array_diff($current_emails, $old_emails);
     }
@@ -723,6 +754,7 @@ class ResearchNotificationHandler implements ContainerInjectionInterface {
    *   An array of researcher emails.
    */
   protected function getResearcherEmails(EntityReferenceFieldItemListInterface $field, bool $force = FALSE, ?string $notification_type = NULL) {
+    // @phpstan-ignore argument.type
     return array_map(function (RothamstedResearcherInterface $researcher) use ($notification_type) {
       return $researcher->getNotificationEmail(TRUE, $notification_type);
     }, $field->referencedEntities());

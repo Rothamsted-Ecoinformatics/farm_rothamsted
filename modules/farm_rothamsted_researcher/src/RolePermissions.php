@@ -73,6 +73,7 @@ class RolePermissions {
 
       // Build operation permission template strings.
       $operation_permissions = $operation_perm_mapping[$operation];
+      // @phpstan-ignore arrayValues.list
       $operation_perms = array_values(array_map(function (string $permission) {
           return str_replace('{entity_type}', 'rothamsted_researcher', $permission);
       }, $operation_permissions));
