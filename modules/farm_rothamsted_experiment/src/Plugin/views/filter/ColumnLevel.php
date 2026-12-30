@@ -41,11 +41,13 @@ class ColumnLevel extends InOperator {
   public function getValueOptions() {
 
     // Same logic as parent method.
+    // @phpstan-ignore isset.property
     if (isset($this->valueOptions)) {
       return $this->valueOptions;
     }
 
     // Populate value options from filter settings.
+    // @phpstan-ignore deadCode.unreachable
     $this->valueOptions = [];
     if ($options = $this->options['settings']['column_options']) {
       $this->valueOptions = $options;

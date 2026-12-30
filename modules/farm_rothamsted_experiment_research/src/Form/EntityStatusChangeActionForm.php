@@ -164,35 +164,35 @@ class EntityStatusChangeActionForm extends ConfirmFormBase {
     // Update flags on accessible entities.
     $total_count = 0;
     foreach ($accessible_entities as $entity) {
-      if ($status_field = $entity->get("status")) {
 
-        // Empty the flag field.
-        $status_field->setValue($form_state->getValue('status'));
+      // Empty the flag field.
+      $status_field = $entity->get("status");
+      $status_field->setValue($form_state->getValue('status'));
 
-        // Validate the entity before saving.
-        $violations = $entity->validate();
-        if ($violations->count() > 0) {
-          $fields = [];
-          foreach ($violations as $violation) {
-            if (($path = $violation->getPropertyPath()) && $entity->get($path) instanceof FieldItemListInterface) {
-              $fields[$path] = $entity->get($path)->getFieldDefinition()->getLabel();
-            }
+      // Validate the entity before saving.
+      $violations = $entity->validate();
+      if ($violations->count() > 0) {
+        $fields = [];
+        foreach ($violations as $violation) {
+          // @phpstan-ignore instanceof.alwaysTrue
+          if (($path = $violation->getPropertyPath()) && $entity->get($path) instanceof FieldItemListInterface) {
+            $fields[$path] = $entity->get($path)->getFieldDefinition()->getLabel();
           }
-          $this->messenger()->addWarning(
-            new TranslatableMarkup('Could not change status of <a href=":entity_link">%entity_label</a>. The following fields are required and incomplete: %fields',
-              [
-                ':entity_link' => $entity->toUrl()->setAbsolute()->toString(),
-                '%entity_label' => $entity->label(),
-                '%fields' => implode(', ', $fields),
-              ],
-            ),
-          );
-          continue;
         }
-
-        $entity->save();
-        $total_count++;
+        $this->messenger()->addWarning(
+          new TranslatableMarkup('Could not change status of <a href=":entity_link">%entity_label</a>. The following fields are required and incomplete: %fields',
+            [
+              ':entity_link' => $entity->toUrl()->setAbsolute()->toString(),
+              '%entity_label' => $entity->label(),
+              '%fields' => implode(', ', $fields),
+            ],
+          ),
+        );
+        continue;
       }
+
+      $entity->save();
+      $total_count++;
     }
 
     // Add warning message for inaccessible entities.

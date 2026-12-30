@@ -778,12 +778,14 @@ class RothamstedDesign extends RevisionableContentEntityBase implements Rothamst
         ]);
 
       // Hide fields if specified.
+      // @phpstan-ignore if.alwaysFalse,nullCoalesce.offset
       if ($field_info['hidden'] ?? FALSE) {
         $fields[$field_id]->setDisplayOptions('form', ['region' => 'hidden']);
         $fields[$field_id]->setDisplayOptions('view', ['region' => 'hidden']);
       }
 
       // Add suffix.
+      // @phpstan-ignore isset.offset
       if (isset($field_info['suffix'])) {
         $fields[$field_id]->setSetting('suffix', $field_info['suffix']);
       }

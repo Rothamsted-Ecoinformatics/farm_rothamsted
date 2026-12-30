@@ -273,7 +273,7 @@ class ExperimentPlotGeometryForm extends ExperimentFormBase {
     $features = $geojson['features'] ?? [];
 
     $plot_numbers = array_map(function ($feature) {
-      return (int) $feature['properties']['plot_number'] ?? NULL;
+      return isset($feature['properties']['plot_number']) ? (int) $feature['properties']['plot_number'] : NULL;
     }, $features);
     $plot_features = array_combine($plot_numbers, $features);
 

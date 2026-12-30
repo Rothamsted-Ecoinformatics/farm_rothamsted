@@ -211,6 +211,7 @@ class ViewsHooks {
 
       // Add warning message if the view has multiple pages of results.
       $pager = $view->getPager();
+      // @phpstan-ignore booleanAnd.leftAlwaysTrue
       if ($pager && $pager->usePager()) {
         $total_items = $pager->getTotalItems();
         $items_per_page = $pager->getItemsPerPage();

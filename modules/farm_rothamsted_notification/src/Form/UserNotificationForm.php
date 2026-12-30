@@ -114,7 +114,7 @@ class UserNotificationForm extends FormBase {
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state) {
-    /** @var \Drupal\user\UserInterface $user */
+    /** @var \Drupal\user\UserInterface|null $user */
     $user = $form_state->get('user');
     if ($user && $form_state->hasValue('enabled')) {
       $user->set('rothamsted_notification_email', $form_state->getValue('enabled', FALSE));

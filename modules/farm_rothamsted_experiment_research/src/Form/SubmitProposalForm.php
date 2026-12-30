@@ -116,7 +116,7 @@ class SubmitProposalForm extends FormBase {
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state) {
-    /** @var \Drupal\farm_rothamsted_experiment_research\Entity\RothamstedProposalInterface $entity */
+    /** @var \Drupal\farm_rothamsted_experiment_research\Entity\RothamstedProposalInterface|null $entity */
     $entity = $form_state->get('entity');
     if ($entity) {
       $entity->set('status', 'submitted');

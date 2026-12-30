@@ -398,6 +398,7 @@ class RothamstedResearcher extends RevisionableContentEntityBase implements Roth
       case 'proposal':
       case 'experiment':
       case 'log':
+        // @phpstan-ignore nullsafe.neverNull
         if (!$force && !$user->get("rothamsted_notification_$notification_type")?->value) {
           return NULL;
         }

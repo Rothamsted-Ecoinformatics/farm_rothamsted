@@ -59,11 +59,13 @@ class PlanPlotType extends ManyToOne {
   public function getValueOptions() {
 
     // Same logic as parent method.
+    // @phpstan-ignore isset.property
     if (isset($this->valueOptions)) {
       return $this->valueOptions;
     }
 
     // Load plot type options.
+    // @phpstan-ignore deadCode.unreachable
     $plot_type_options = farm_rothamsted_experiment_plot_type_options();
 
     // Check if a plan id is provided.

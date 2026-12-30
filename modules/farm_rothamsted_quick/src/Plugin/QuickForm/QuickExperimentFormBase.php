@@ -817,6 +817,7 @@ abstract class QuickExperimentFormBase extends QuickFormBase {
     $this->clearPrepopulatedEntities();
 
     // Handle redirect to log view page while preserving original destination.
+    // @phpstan-ignore if.alwaysTrue
     if ($log) {
 
       // Build URL to the quick form.
@@ -883,8 +884,10 @@ abstract class QuickExperimentFormBase extends QuickFormBase {
 
       // Notes.
       $this->defaultValues['notes'] = [];
+      // @phpstan-ignore booleanAnd.rightAlwaysTrue
       if (($notes = $log->get('notes')->value) && $lines = explode(PHP_EOL, $notes)) {
         foreach ($lines as $line) {
+          // @phpstan-ignore booleanAnd.leftAlwaysTrue
           if (($parts = explode(':', $line)) && count($parts) == 2) {
             $this->defaultValues['notes'][$parts[0]] = trim($parts[1]);
           }

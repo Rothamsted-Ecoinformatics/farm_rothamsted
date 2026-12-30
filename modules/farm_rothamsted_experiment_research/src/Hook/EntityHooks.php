@@ -184,9 +184,6 @@ class EntityHooks {
    */
   #[Hook('rothamsted_proposal_view')]
   public function rothamstedProposalView(array &$build, EntityInterface $entity, EntityViewDisplayInterface $display, string $view_mode): void {
-    if (!$entity) {
-      return;
-    }
     // Display link to submit the proposal.
     $url = Url::fromRoute('farm_rothamsted_experiment_research.proposal.submit_form', ['rothamsted_proposal' => $entity->id()], ['query' => ['destination' => $entity->toUrl()->toString()]]);
     if ($url->access($this->currentUser)) {

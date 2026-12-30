@@ -269,6 +269,7 @@ class QuickCommercialAsset extends QuickFormBase {
     $log->save();
 
     // Handle redirect to asset view page while preserving original destination.
+    // @phpstan-ignore if.alwaysTrue
     if ($asset) {
 
       // Build URL to the quick form.
