@@ -5,16 +5,19 @@ declare(strict_types=1);
 namespace Drupal\farm_rothamsted_experiment\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
+use Drupal\Core\Datetime\DateFormatterInterface;
 use Drupal\Core\Link;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
-
-// phpcs:disable DrupalPractice.Objects.GlobalDrupal.GlobalDrupal
 
 /**
  * Controller for listing plans that need file migration.
  */
 class PlanFileMigrationController extends ControllerBase {
+
+  public function __construct(
+    protected DateFormatterInterface $dateFormatter,
+  ) {}
 
   /**
    * List plans that need file migration.
@@ -55,7 +58,7 @@ class PlanFileMigrationController extends ControllerBase {
       $migrate_url = Url::fromRoute('farm_rothamsted_experiment.plan_file_migration_form', ['plan' => $plan->id()]);
 
       // Get the last updated timestamp.
-      $last_updated = \Drupal::service('date.formatter')->format($plan->getChangedTime(), 'short');
+      $last_updated = $this->dateFormatter->format($plan->getChangedTime(), 'short');
 
       $rows[] = [
         $plan->id(),

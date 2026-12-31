@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace Drupal\farm_rothamsted_quick\Plugin\QuickForm;
 
 use Drupal\Component\Utility\NestedArray;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
 use Drupal\asset\Entity\AssetInterface;
@@ -16,6 +18,7 @@ use Drupal\farm_quick\Traits\QuickLogTrait;
 use Drupal\farm_rothamsted\Traits\QuickFileTrait;
 use Drupal\farm_rothamsted_quick\Traits\QuickTaxonomyOptionsTrait;
 use Drupal\taxonomy\TermInterface;
+use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
  * Commercial asset quick form.
@@ -35,6 +38,23 @@ class QuickCommercialAsset extends QuickFormBase {
   use QuickFileTrait;
   use QuickLogTrait;
   use QuickTaxonomyOptionsTrait;
+
+  public function __construct(
+    array $configuration,
+    $plugin_id,
+    $plugin_definition,
+    protected EntityTypeManagerInterface $entityTypeManager,
+    protected AccountInterface $currentUser,
+    protected RequestStack $requestStack,
+  ) {
+    parent::__construct(
+      $configuration,
+      $plugin_id,
+      $plugin_definition,
+      $entityTypeManager,
+      $currentUser,
+    );
+  }
 
   /**
    * {@inheritdoc}
@@ -278,7 +298,7 @@ class QuickCommercialAsset extends QuickFormBase {
 
       // If there is a destination in the request add a message with a link to
       // go back. This would happen when creating a log from the plots view.
-      $request = \Drupal::request();
+      $request = $this->requestStack->getCurrentRequest();
       if ($destination = $request->query->get('destination')) {
         // Include both links: quick form and previous page.
         $this->messenger()->addStatus(new TranslatableMarkup('Return to <a href="@quick_form">quick form</a> or <a href="@destination">previous page</a>.', [
