@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Drupal\farm_rothamsted_comment\Hook;
 
-use Drupal\comment\CommentInterface;
 use Drupal\Core\Entity\EntityFormInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\comment\CommentInterface;
 use Drupal\log\Entity\LogInterface;
 
 /**
