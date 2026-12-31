@@ -12,6 +12,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\Element\Checkboxes;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\Core\TempStore\PrivateTempStoreFactory;
 use Drupal\Core\Url;
 use Drupal\asset\Entity\AssetInterface;
 use Drupal\farm_flag\FarmFlagHelper;
@@ -25,6 +26,7 @@ use Drupal\farm_rothamsted_quick\Traits\QuickTaxonomyOptionsTrait;
 use Drupal\taxonomy\Entity\Term;
 use Drupal\user\UserInterface;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
  * Base class for experiment plan quick forms.
@@ -108,6 +110,8 @@ abstract class QuickExperimentFormBase extends QuickFormBase {
     protected EntityTypeManagerInterface $entityTypeManager,
     protected AccountInterface $currentUser,
     protected AssetLocationInterface $assetLocation,
+    protected RequestStack $requestStack,
+    protected PrivateTempStoreFactory $tempStoreFactory,
   ) {
     parent::__construct(
       $configuration,
@@ -124,7 +128,7 @@ abstract class QuickExperimentFormBase extends QuickFormBase {
   public function buildForm(array $form, FormStateInterface $form_state) {
 
     // First build default values from the request.
-    $this->buildDefaults(\Drupal::request());
+    $this->buildDefaults($this->requestStack->getCurrentRequest());
 
     // Define base quick form tabs.
     $form['tabs'] = [
@@ -300,9 +304,7 @@ abstract class QuickExperimentFormBase extends QuickFormBase {
         $found_location_ids = $location_asset_query->execute();
         $locations = $this->entityTypeManager->getStorage('asset')->loadMultiple($found_location_ids);
 
-        /** @var \Drupal\farm_location\AssetLocationInterface $service */
-        $service = \Drupal::service('asset.location');
-        $assets = $service->getAssetsByLocation($locations);
+        $assets = $this->assetLocation->getAssetsByLocation($locations);
         if (!empty($assets)) {
           $logic->condition('id', array_keys($assets), 'IN');
         }
@@ -826,7 +828,7 @@ abstract class QuickExperimentFormBase extends QuickFormBase {
 
       // If there is a destination in the request add a message with a link to
       // go back. This would happen when creating a log from the plots view.
-      $request = \Drupal::request();
+      $request = $this->requestStack->getCurrentRequest();
       if ($destination = $request->query->get('destination')) {
         // Include both links: quick form and previous page.
         $this->messenger()->addStatus(new TranslatableMarkup('Return to <a href="@quick_form">quick form</a> or <a href="@destination">previous page</a>.', [
@@ -907,12 +909,10 @@ abstract class QuickExperimentFormBase extends QuickFormBase {
   protected function initPrepoluatedEntities(string $entity_type, FormStateInterface $form_state) {
 
     // Save the current user.
-    $user = \Drupal::currentUser();
+    $user = $this->currentUser;
 
     // Load the temp store for the quick form.
-    /** @var \Drupal\Core\TempStore\PrivateTempStoreFactory $temp_store_factory */
-    $temp_store_factory = \Drupal::service('tempstore.private');
-    $temp_store = $temp_store_factory->get('farm_quick.' . $this->getQuickId());
+    $temp_store = $this->tempStoreFactory->get('farm_quick.' . $this->getQuickId());
 
     // Load entities from the temp store.
     $temp_store_key = $user->id() . ':' . $entity_type;
@@ -924,7 +924,7 @@ abstract class QuickExperimentFormBase extends QuickFormBase {
     }, $temp_store_entities);
 
     // Load entities from the query params.
-    $query = \Drupal::request()->query;
+    $query = $this->requestStack->getCurrentRequest()->query;
     $query_entity_ids = $query->get('asset') ?? [];
 
     // Wrap in an array, if necessary.
@@ -939,7 +939,7 @@ abstract class QuickExperimentFormBase extends QuickFormBase {
     $accessible_entities = [];
     if (!empty($entity_ids)) {
       // Return entities the user has access to.
-      $entities = \Drupal::entityTypeManager()->getStorage($entity_type)->loadMultiple($entity_ids);
+      $entities = $this->entityTypeManager->getStorage($entity_type)->loadMultiple($entity_ids);
       $accessible_entities = array_filter($entities, function (EntityInterface $asset) use ($user) {
         return $asset->access('view', $user);
       });
@@ -966,7 +966,7 @@ abstract class QuickExperimentFormBase extends QuickFormBase {
     $this->clearPrepopulatedEntities();
 
     // Remove any redirect and reset the form.
-    \Drupal::request()->query->remove('destination');
+    $this->requestStack->getCurrentRequest()->query->remove('destination');
     $form_state->setRebuild(FALSE);
   }
 
@@ -976,12 +976,10 @@ abstract class QuickExperimentFormBase extends QuickFormBase {
   protected function clearPrepopulatedEntities() {
 
     // Load the temp store for the quick form.
-    /** @var \Drupal\Core\TempStore\PrivateTempStoreFactory $temp_store_factory */
-    $temp_store_factory = \Drupal::service('tempstore.private');
-    $temp_store = $temp_store_factory->get('farm_quick.' . $this->getQuickId());
+    $temp_store = $this->tempStoreFactory->get('farm_quick.' . $this->getQuickId());
 
     // Finally, remove the entities from the temp store.
-    $user = \Drupal::currentUser();
+    $user = $this->currentUser;
     $temp_store_key = $user->id() . ':asset';
     $temp_store->delete($temp_store_key);
   }

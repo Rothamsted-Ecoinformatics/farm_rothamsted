@@ -6,16 +6,17 @@ namespace Drupal\farm_rothamsted_experiment\Form;
 
 use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Datetime\DateFormatterInterface;
 use Drupal\Core\DependencyInjection\AutowireTrait;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\File\FileUrlGeneratorInterface;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
+use Drupal\Core\Utility\LinkGeneratorInterface;
 use Drupal\plan\Entity\PlanInterface;
-
-// phpcs:disable DrupalPractice.Objects.GlobalDrupal.GlobalDrupal
 
 /**
  * Form for manually migrating plan files to dedicated fields.
@@ -27,6 +28,9 @@ class PlanFileMigrationForm extends FormBase {
   public function __construct(
     protected EntityTypeManagerInterface $entityTypeManager,
     protected TimeInterface $time,
+    protected DateFormatterInterface $dateFormatter,
+    protected FileUrlGeneratorInterface $fileUrlGenerator,
+    protected LinkGeneratorInterface $linkGenerator,
   ) {}
 
   /**
@@ -68,8 +72,8 @@ class PlanFileMigrationForm extends FormBase {
       '#value' => $plan->id(),
     ];
 
-    $plan_link = \Drupal::service('link_generator')->generate($plan->label(), $plan->toUrl());
-    $migration_list_link = \Drupal::service('link_generator')->generate(new TranslatableMarkup('Back to migration list'), Url::fromRoute('farm_rothamsted_experiment.plan_file_migration_list'));
+    $plan_link = $this->linkGenerator->generate($plan->label(), $plan->toUrl());
+    $migration_list_link = $this->linkGenerator->generate(new TranslatableMarkup('Back to migration list'), Url::fromRoute('farm_rothamsted_experiment.plan_file_migration_list'));
     $form['plan_info'] = [
       '#type' => 'item',
       '#markup' => new TranslatableMarkup('<p>@back</p><h2>Migrate files for Plan #@id: @link</h2>', [
@@ -114,7 +118,7 @@ class PlanFileMigrationForm extends FormBase {
       $file_id = $file->id();
 
       // Get file metadata.
-      $created = \Drupal::service('date.formatter')->format($file->getCreatedTime(), 'short');
+      $created = $this->dateFormatter->format($file->getCreatedTime(), 'short');
 
       // Get the user who uploaded the file.
       $uid = $file->getOwnerId();
@@ -122,8 +126,8 @@ class PlanFileMigrationForm extends FormBase {
       $username = $user ? $user->getDisplayName() : new TranslatableMarkup('Unknown');
 
       // Build download link.
-      $download_url = Url::fromUri(\Drupal::service('file_url_generator')->generateAbsoluteString($file->getFileUri()));
-      $download_link = \Drupal::service('link_generator')->generate(new TranslatableMarkup('Download'), $download_url);
+      $download_url = Url::fromUri($this->fileUrlGenerator->generateAbsoluteString($file->getFileUri()));
+      $download_link = $this->linkGenerator->generate(new TranslatableMarkup('Download'), $download_url);
 
       $form['files'][$file_id]['filename'] = [
         '#plain_text' => $file->getFilename(),

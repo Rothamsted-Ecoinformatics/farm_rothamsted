@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Drupal\farm_rothamsted_experiment\Plugin\views\join;
 
+use Drupal\Core\Database\Connection;
+use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\views\Attribute\ViewsJoin;
 use Drupal\views\Plugin\views\join\JoinPluginBase;
 
@@ -13,7 +15,16 @@ use Drupal\views\Plugin\views\join\JoinPluginBase;
  * Joins logs to assets and assets to plans via only the plan.plot field.
  */
 #[ViewsJoin('rothamsted_experiment_plot_logs')]
-class RothamstedExperimentPlotLogs extends JoinPluginBase {
+class RothamstedExperimentPlotLogs extends JoinPluginBase implements ContainerFactoryPluginInterface {
+
+  public function __construct(
+    array $configuration,
+    $plugin_id,
+    $plugin_definition,
+    protected Connection $database,
+  ) {
+    parent::__construct($configuration, $plugin_id, $plugin_definition);
+  }
 
   /**
    * Builds the SQL for the join this object represents.
@@ -30,7 +41,7 @@ class RothamstedExperimentPlotLogs extends JoinPluginBase {
 
     // Build subquery to select all logs that reference assets assigned to the
     // plan.plot field.
-    $sub_query = \Drupal::database()->select('log__asset', 'la')
+    $sub_query = $this->database->select('log__asset', 'la')
       ->distinct(TRUE);
     $sub_query->leftJoin('plan__plot', 'pp', 'la.asset_target_id = pp.plot_target_id');
     $sub_query->innerJoin('plan_field_data', 'pfd', 'pp.entity_id = pfd.id');

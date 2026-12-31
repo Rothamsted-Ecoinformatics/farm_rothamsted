@@ -6,6 +6,7 @@ namespace Drupal\farm_rothamsted_experiment\Form;
 
 use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Database\Connection;
 use Drupal\Core\DependencyInjection\AutowireTrait;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Form\FormStateInterface;
@@ -24,6 +25,7 @@ class ExperimentVariableForm extends ExperimentFormBase {
   public function __construct(
     protected EntityTypeManagerInterface $entityTypeManager,
     protected TimeInterface $time,
+    protected Connection $database,
   ) {}
 
   /**
@@ -480,12 +482,12 @@ class ExperimentVariableForm extends ExperimentFormBase {
 
     // Validate the total and sequential of existing plot numbers.
     // Subquery of plot IDs associated with the plan.
-    $plan_plot_query = \Drupal::database()->select('plan__plot', 'pp')
+    $plan_plot_query = $this->database->select('plan__plot', 'pp')
       ->distinct(TRUE)
       ->condition('pp.entity_id', $form_state->getValue('plan_id'))
       ->condition('pp.deleted', 0);
     $plan_plot_query->addField('pp', 'plot_target_id', 'plot_id');
-    $existing_plot_query = \Drupal::database()->select('asset__plot_number', 'apm')
+    $existing_plot_query = $this->database->select('asset__plot_number', 'apm')
       ->condition('apm.entity_id', $plan_plot_query, 'IN')
       ->condition('apm.deleted', 0);
     $existing_plot_query->join('asset__plot_id', 'api', 'api.entity_id = apm.entity_id AND api.deleted = 0');
