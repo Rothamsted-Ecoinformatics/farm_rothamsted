@@ -109,7 +109,7 @@ class ResearchNotificationHandler implements ContainerInjectionInterface {
         break;
 
       case 'rothamsted_program':
-        /** @var EntityReferenceFieldItemListInterface $researcher_fields */
+        /** @var \Drupal\Core\Field\EntityReferenceFieldItemListInterface $researcher_fields */
         $researcher_fields = $commented->get('principal_investigator');
         $emails = $this->getResearcherEmails($researcher_fields, FALSE, 'program');
         break;
