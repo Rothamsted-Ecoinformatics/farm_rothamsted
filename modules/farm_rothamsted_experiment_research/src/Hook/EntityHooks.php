@@ -226,7 +226,7 @@ class EntityHooks {
    * Implements hook_entity_access().
    */
   #[Hook('entity_access')]
-  public function entityAccess(ContentEntityInterface $entity, $operation, AccountInterface $account) {
+  public function entityAccess(EntityInterface $entity, $operation, AccountInterface $account) {
     $research_entity_types = [
       'asset',
       'log',
@@ -246,6 +246,7 @@ class EntityHooks {
     }
 
     // Delegate to helper.
+    /** @var \Drupal\Core\Entity\ContentEntityInterface $entity */
     return $this->researchEntityAccess($entity, $operation, $account);
   }
 
@@ -273,7 +274,7 @@ class EntityHooks {
    * Implements hook_entity_insert().
    */
   #[Hook('entity_insert')]
-  public function entityInsert(ContentEntityInterface $entity): void {
+  public function entityInsert(EntityInterface $entity): void {
 
     // Only send emails for these entity types.
     $core_entity_type_ids = [
@@ -303,6 +304,7 @@ class EntityHooks {
     $notification_handler = $this->classResolver->getInstanceFromDefinition(ResearchNotificationHandler::class);
 
     // Add entity type logic.
+    /** @var \Drupal\Core\Entity\ContentEntityInterface $entity */
     switch ($entity_type_id) {
       case 'rothamsted_researcher':
       case 'rothamsted_program':
