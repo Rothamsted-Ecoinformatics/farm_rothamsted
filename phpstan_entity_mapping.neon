@@ -1,0 +1,18 @@
+parameters:
+  drupal:
+    entityMapping:
+      rothamsted_design:
+        class: Drupal\farm_rothamsted_experiment_research\Entity\RothamstedDesign
+        storage: Drupal\Core\Entity\Sql\SqlContentEntityStorage
+      rothamsted_experiment:
+        class: Drupal\farm_rothamsted_experiment_research\Entity\RothamstedExperiment
+        storage: Drupal\Core\Entity\Sql\SqlContentEntityStorage
+      rothamsted_program:
+        class: Drupal\farm_rothamsted_experiment_research\Entity\RothamstedProgram
+        storage: Drupal\Core\Entity\Sql\SqlContentEntityStorage
+      rothamsted_proposal:
+        class: Drupal\farm_rothamsted_experiment_research\Entity\RothamstedProposal
+        storage: Drupal\Core\Entity\Sql\SqlContentEntityStorage
+      rothamsted_researcher:
+        class: Drupal\farm_rothamsted_researcher\Entity\RothamstedResearcher
+        storage: Drupal\Core\Entity\Sql\SqlContentEntityStorage

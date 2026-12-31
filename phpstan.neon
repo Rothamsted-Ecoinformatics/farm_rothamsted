@@ -1,5 +1,6 @@
 includes:
   - phpstan-baseline.neon
+  - phpstan_entity_mapping.neon
 parameters:
   level: 5
   reportUnmatchedIgnoredErrors: true
